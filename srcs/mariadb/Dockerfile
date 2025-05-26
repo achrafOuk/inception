@@ -2,7 +2,7 @@ FROM debian:11.11-slim
 
 # Install MariaDB
 RUN apt-get update -y && \
-    DEBIAN_FRONTEND=noninteractive apt-get install mariadb-server -y --no-install-recommends && \
+    DEBIAN_FRONTEND=noninteractive apt-get install mariadb-server sed -y --no-install-recommends && \
     rm -rf /var/lib/apt/lists/*
 
 # Ensure correct permissions for MariaDB

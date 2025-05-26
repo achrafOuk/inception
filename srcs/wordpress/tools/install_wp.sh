@@ -6,6 +6,8 @@
 # MYSQL_PASSWORD=achraf123
 # WP_MYSQL_HOST=mariadb
 
+echo "$WP_MYSQL_HOST -u $MYSQL_USER -p$MYSQL_PASSWORD"
+
 until mysql -h $WP_MYSQL_HOST -u $MYSQL_USER -p$MYSQL_PASSWORD -e ""; do
   echo "⌛ Waiting for MySQL in wordpress..."
   sleep 2
