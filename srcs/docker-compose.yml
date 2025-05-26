@@ -1,0 +1,53 @@
+version: "3.8"
+
+networks:
+  inceptions:
+    driver: bridge
+
+services:
+  wordpress:
+    container_name: wordpress
+    build:
+      context: ./wordpress
+    ports:
+      - 9000:9000
+    restart: always
+    volumes:
+      - ./wordpress/website:/var/www/html
+    depends_on:
+      - mariadb
+    env_file:
+      ./.env
+    networks:
+      - inceptions
+
+  nginx:
+    container_name: nginx
+    build:
+      context: ./nginx
+    ports:
+      - 443:443
+      - 80:80
+    restart: always
+    networks:
+      - inceptions
+    volumes:
+      - ./wordpress/website:/var/www/html
+    env_file:
+      - ./.env
+    depends_on:
+      - mariadb
+      - wordpress
+  mariadb:
+    container_name: mariadb
+    build:
+      context: ./mariadb
+    ports:
+      - 3306:3306
+    restart: always
+    env_file:
+      ./.env
+    volumes:
+      - ./mariadb/storage:/var/lib/mysql
+    networks:
+      - inceptions
