@@ -13,4 +13,6 @@ RUN apt-get update -y && \
 RUN curl -o /usr/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar 
 RUN chmod +x /usr/bin/wp &&  chmod +x /usr/bin/run.sh
 
+
+
 CMD ["run.sh"]

@@ -1,11 +1,5 @@
 #!/bin/bash
 
-# MYSQL_HOST=localhost
-# MYSQL_DATABASE=wp
-# MYSQL_USER=achraf
-# MYSQL_PASSWORD=achraf123
-# WP_MYSQL_HOST=mariadb
-
 echo "$WP_MYSQL_HOST -u $MYSQL_USER -p$MYSQL_PASSWORD"
 
 until mysql -h $WP_MYSQL_HOST -u $MYSQL_USER -p$MYSQL_PASSWORD -e ""; do
@@ -16,6 +10,7 @@ done
 if [ ! -f /var/www/html/wp-config-example.php ]; then
 	mkdir -p /var/www/html && cd /var/www/html
 	wp core download --allow-root
+	wp core install --allow-root
 	wp config create --dbname=$MYSQL_DATABASE --dbuser=$MYSQL_USER --dbpass=$MYSQL_PASSWORD --dbhost=$WP_MYSQL_HOST --allow-root
 
 	wp core install --path="/var/www/html" --url="$WP_URL" \
