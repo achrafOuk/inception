@@ -18,6 +18,11 @@ services:
         - mariadb_volume:/var/lib/mysql
       networks:
         - inceptions
+      healthcheck:
+        test: ["CMD", "mysqladmin", "ping", "-u", "root", "-p$MYSQL_ROOT_PASSWORD"]
+        interval: 10s
+        timeout: 5s
+        retries: 5
   wordpress:
     container_name: wordpress
     build:
@@ -56,6 +61,6 @@ volumes:
     name: mariadb
     driver: local
     driver_opts:
-      device: /Users/aoukouho/Desktop/inception_re/srcs/mariadb/storage/
+      device: /Users/aoukouho/Desktop/inception_master/srcs/mariadb/storage/
       o: bind
       type: none

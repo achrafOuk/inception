@@ -1,5 +1,5 @@
-#FROM debian:11.11-slim
-FROM debian:bullseye
+FROM debian:11.11-slim
+# FROM debian:bullseye
 
 # Install MariaDB
 RUN apt-get update && \
