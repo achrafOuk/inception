@@ -2,9 +2,9 @@
 
 set -e
 
-sed -i '36s@/run/php/php7.4-fpm.sock@9000@' /etc/php/7.4/fpm/pool.d/www.conf
+sed -i 's|^listen = .*|listen = 9000|' /etc/php/7.4/fpm/pool.d/www.conf
 
-# until mysql -h"$WP_MYSQL_HOST" -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" -e "SELECT 1;" "$MYSQL_DATABASE" &>/dev/null; do
+
 until mysqladmin ping -h "mariadb" --silent; do
     echo "Waiting for MariaDB to be ready..."
     sleep 2
@@ -22,9 +22,9 @@ else
 
     curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar 
 
-    chown -R www-data:www-data /var/www/html/
+    # chown -R www-data:www-data /var/www/html/
 
-    chmod 755 -R /var/www/html
+    # chmod 755 -R /var/www/html
 
     chmod +x wp-cli.phar
 
@@ -47,8 +47,10 @@ else
         --admin_email="$WP_ADMIN_EMAIL" \
         --allow-root
 
-    # Create additional users
-    wp user create "$WP_ADMIN_USER1" "$WP_ADMIN_EMAIL1" --role=author --user_pass="$WP_ADMIN_PASSWORD1" --allow-root
+    # wp user create "$WP_ADMIN_USER" "$WP_ADMIN_EMAIL" --role=admin --user_pass="$WP_ADMIN_PASSWORD" --allow-root
+    # # Create additional users
+    # wp user create "$WP_ADMIN_USER1" "$WP_ADMIN_EMAIL1" --role=author --user_pass="$WP_ADMIN_PASSWORD1" --allow-root
+    echo "wordpress is installed succesfully"
 fi
 
 exec php-fpm7.4 --nodaemonize
