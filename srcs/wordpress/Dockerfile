@@ -5,8 +5,8 @@ WORKDIR /var/www/html
 COPY /tools/install_wp.sh /usr/bin/run.sh
 
 RUN apt-get update -y && \
-    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-    php-fpm php-mysql php-curl php-cli php-gd php-mbstring php-xml php-zip mariadb-server curl ca-certificates && \
+    DEBIAN_FRONTEND=noninteractive apt-get install  \
+    php-fpm php-mysql php-curl php-cli php-gd php-mbstring php-xml php-zip mariadb-server curl ca-certificates  -y --no-install-recommends && \
     apt-get clean && rm -rf /var/lib/apt/lists/* && \
     mkdir -p /run/php
 

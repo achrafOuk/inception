@@ -49,15 +49,15 @@ define( 'DB_COLLATE', '' );
  *
  * @since 2.6.0
  */
-define( 'AUTH_KEY',          'CuZ-;D_g.xpA?y.0dV-.j<Z#Vs,3*f{.5k@O3v=OFE7THx_a<&c/+>|h&R#_Q0H0' );
-define( 'SECURE_AUTH_KEY',   'xmnK7f(BbT $&LV(PAQX dL,^enGi<|#XY (mY+dwKs(I[]A?^mHU(C//~})%exx' );
-define( 'LOGGED_IN_KEY',     'SF?9=/;7+~DM9:Vw1SE=,*o5E<ahh.so?UDyXXZ,@pf.ZO|[ B>n4Zbzk/dj3@Kc' );
-define( 'NONCE_KEY',         '(})i ]kK~9yJ?H@HiU9uMqha/B3B<6,X.BwsM0s{qz`Qd?F,Aft3]Q<?F _pV!B[' );
-define( 'AUTH_SALT',         '3]X]@@r@m,9Bpv`=;<=@up%lqDO!FxwU2?L=CSZ#GTM>~=w#tFrJ`}tm~G@{2mE?' );
-define( 'SECURE_AUTH_SALT',  '<JoM=bVLR)B~vG-B]tgt:A9VOjWzGdmC@UT=EN~Qpn~_;r}J:Jj]q&z`;o/<%Ue<' );
-define( 'LOGGED_IN_SALT',    'AG+UML_A4Bz}=^2yofu?FZETZ^5uQ<-.= Zw7wz0g(yS~U=^tirJC~4!k#wT66#+' );
-define( 'NONCE_SALT',        '*3dKfWf0-^6pQ%oDUwp:`;@4jqD|9:*u_P!u3+usa{l]-E+lH~9BG?`sDV}-DQI-' );
-define( 'WP_CACHE_KEY_SALT', '~]}c~ faK)i3.n77s=N|@f>/Em@C-DBk$Q;F}@8c`g a!b=c&,0[%3gjRz+s%m%E' );
+define( 'AUTH_KEY',          '7U(rqwcAR?v(n@j_*eLX>co&W=^2.0vo gYQkFaWX#a`o2tF<V/fhw2:uj`+foq~' );
+define( 'SECURE_AUTH_KEY',   'w(DW&]Y&7rXGl8D#[7Rz;T/-C]9mO~%pthh*P[_XStOXv>@Os D12G-9v^qT+WYd' );
+define( 'LOGGED_IN_KEY',     ',tss_wMBK96:_i,,Z}NRB~j,q)RsKaao}W3mA`^zTAFb3+j>Lt><o;-8B*%M;9#7' );
+define( 'NONCE_KEY',         '?7|@05cC*WPNLj.7= Xv!7.7J_h+3b}G~Fwr@3G%I~aYsODgqn>XhvbverPrx)i{' );
+define( 'AUTH_SALT',         '7!?i[Td|[Ay:Z;:26{m)Ez/i^S5M_q%AqRM7kHeG_>:S2zkcz.!:#UH7x),boU.!' );
+define( 'SECURE_AUTH_SALT',  '84Hs<D;TDqVM&N@]q{_4b4(}8b, P3kQwEQjFV@5)&ELnWTY6L0y39Dax}5<qGX5' );
+define( 'LOGGED_IN_SALT',    '0~!TzW&d,~EA`<VDzR}dk_9F%HOFCrzd7[!80j?l3`;$%;}Z%>?YBW]&g|)i[0sD' );
+define( 'NONCE_SALT',        'fymW.nrgT%dvL,ZR9n<NF]B<0XMnN*dEJy<sci.y;]EI%Xb${D*mjo:h5|uJ)zB2' );
+define( 'WP_CACHE_KEY_SALT', '{hj9(H_2 ?>Em(%Glm__UCz9~+1_WPqogd=A:8skkkY|d%F>?(T`svWs+Lof{G.8' );
 
 
 /**#@-*/
@@ -74,6 +74,8 @@ $table_prefix = 'wp_';
 /* Add any custom values between this line and the "stop editing" line. */
 
 
+define('WP_HOME', 'https://localhost');
+define('WP_SITEURL', 'https://localhost');
 
 /**
  * For developers: WordPress debugging mode.
