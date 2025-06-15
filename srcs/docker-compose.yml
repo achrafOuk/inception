@@ -81,6 +81,17 @@ services:
       - inceptions
     depends_on:
       - mariadb
+  static-website:
+    container_name: static-website
+    build:
+      context: ./bonus/static
+    ports:
+      - 1024:80
+    restart: always
+    networks:
+      - inceptions
+    volumes:
+      - ./bonus/static/files:/var/www/html
          
 volumes:
   mariadb_volume:
