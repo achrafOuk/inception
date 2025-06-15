@@ -47,9 +47,14 @@ else
         --admin_email="$WP_ADMIN_EMAIL" \
         --allow-root
 
-    # wp user create "$WP_ADMIN_USER" "$WP_ADMIN_EMAIL" --role=admin --user_pass="$WP_ADMIN_PASSWORD" --allow-root
+    wp user create "$WP_ADMIN_USER" "$WP_ADMIN_EMAIL" --role=admin --user_pass="$WP_ADMIN_PASSWORD" --allow-root
     # # Create additional users
-    # wp user create "$WP_ADMIN_USER1" "$WP_ADMIN_EMAIL1" --role=author --user_pass="$WP_ADMIN_PASSWORD1" --allow-root
+    wp user create "$WP_ADMIN_USER1" "$WP_ADMIN_EMAIL1" --role=author --user_pass="$WP_ADMIN_PASSWORD1" --allow-root
+
+    wp option update home "$WP_URL"  --allow-root
+
+    wp option update siteurl "$WP_URL" --allow-root
+
     echo "wordpress is installed succesfully"
 fi
 

@@ -9,8 +9,10 @@ services:
       container_name: mariadb
       build:
         context: ./mariadb
-      ports:
-        - 3306:3306
+      expose:
+        - 9000
+      # ports:
+      #   - 3306:3306
       restart: always
       env_file:
         ./.env
@@ -44,7 +46,7 @@ services:
       context: ./nginx
     ports:
       - 443:443
-      - 80:80
+      # - 80:80
     restart: always
     networks:
       - inceptions
