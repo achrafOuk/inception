@@ -92,7 +92,20 @@ services:
       - inceptions
     volumes:
       - ./bonus/static/files:/var/www/html
-         
+  ftp:
+    container_name: ftp
+    build:
+      context: ./bonus/ftp
+    ports:
+      - 20:20
+      - 21:21
+      - 21100-21110:21100-21110
+    restart: always
+    volumes:
+      - ./bonus/static/files:/var/www/html
+
+    networks:
+      - inceptions
 volumes:
   mariadb_volume:
     name: mariadb
