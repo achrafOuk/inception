@@ -10,7 +10,7 @@ until mysqladmin ping -h "mariadb" --silent; do
     sleep 2
 done
 
-if [ -f /var/www/html/wp-config.php ]; then
+if [  -f /var/www/html/wp-config.php ]; then
     echo "WordPress is already installed."
 else
     sleep 5
@@ -20,11 +20,8 @@ else
     cd /var/www/html
     rm -rf *
 
+    # download and install wordpress
     curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar 
-
-    # chown -R www-data:www-data /var/www/html/
-
-    # chmod 755 -R /var/www/html
 
     chmod +x wp-cli.phar
 
@@ -47,15 +44,27 @@ else
         --admin_email="$WP_ADMIN_EMAIL" \
         --allow-root
 
-    wp user create "$WP_ADMIN_USER" "$WP_ADMIN_EMAIL" --role=admin --user_pass="$WP_ADMIN_PASSWORD" --allow-root
-    # # Create additional users
-    wp user create "$WP_ADMIN_USER1" "$WP_ADMIN_EMAIL1" --role=author --user_pass="$WP_ADMIN_PASSWORD1" --allow-root
-
+    
     wp option update home "$WP_URL"  --allow-root
 
     wp option update siteurl "$WP_URL" --allow-root
 
+	
+   #install plugin for caching
+    wp plugin install redis-cache --activate --allow-root|| echo "Failed to install redis-cache"
+    wp config set  WP_REDIS_HOST $WP_REDIS_HOST --allow-root || echo "Failed to set redis-cache host"
+    wp config set  WP_REDIS_PORT $WP_REDIS_PORT --allow-root|| echo "Failed to set port of redis-cache"
+    # wp config set WP_REDIS_DATABASE $WP_REDIS_DATABASE --allow-root|| echo "Failed to set database redis-cache"
+    wp redis enable --allow-root|| echo "Failed to enble redis-cache"
+
+
     echo "wordpress is installed succesfully"
+    # create main user
+    wp user create "$WP_ADMIN_USER" "$WP_ADMIN_EMAIL" --role=admin --user_pass="$WP_ADMIN_PASSWORD" --allow-root 
+    # # Create additional users
+    wp user create "$WP_ADMIN_USER1" "$WP_ADMIN_EMAIL1" --role=author --user_pass="$WP_ADMIN_PASSWORD1" --allow-root
+
+
 fi
 
 exec php-fpm7.4 --nodaemonize

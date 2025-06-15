@@ -5,6 +5,18 @@ networks:
     driver: bridge
 
 services:
+  redis:
+      container_name: redis
+      build:
+        context: ./bonus/redis
+      ports:
+        - 6379:6379
+      volumes:
+        - ./bonus/redis/storage:/var/lib/redis
+      networks:
+        - inceptions
+      restart: always
+
   mariadb:
       container_name: mariadb
       build:
@@ -36,6 +48,7 @@ services:
       - ./wordpress/website:/var/www/html
     depends_on:
       - mariadb
+      - redis
     env_file:
       ./.env
     networks:
@@ -57,7 +70,7 @@ services:
     depends_on:
       - mariadb
       - wordpress
-  
+       
 volumes:
   mariadb_volume:
     name: mariadb

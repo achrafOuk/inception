@@ -1,2 +1,2 @@
-./srcs/mariadb/storage/
-./srcs/wordpress/website/
+srcs/mariadb/storage/
+srcs/wordpress/website/
