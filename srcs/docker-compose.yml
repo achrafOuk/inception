@@ -70,7 +70,18 @@ services:
     depends_on:
       - mariadb
       - wordpress
-       
+  adminer:
+    container_name: adminer
+    build:
+      context: ./bonus/adminer
+    ports:
+      - 6400:80
+    restart: always
+    networks:
+      - inceptions
+    depends_on:
+      - mariadb
+         
 volumes:
   mariadb_volume:
     name: mariadb
