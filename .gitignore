@@ -1,3 +1,5 @@
 srcs/mariadb/storage/
+srcs/mariadb/data/
 srcs/redis/storage/
 srcs/wordpress/website/
+srcs/wordpress/data/

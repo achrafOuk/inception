@@ -45,7 +45,7 @@ services:
       - 9000:9000
     restart: always
     volumes:
-      - ./wordpress/website:/var/www/html
+      - wordpress_volume:/var/www/html
     depends_on:
       - mariadb
       - redis
@@ -103,6 +103,10 @@ services:
     restart: always
     volumes:
       - ./bonus/static/files:/var/www/html
+    environment:
+      - FTP_USER=${FTP_USER}
+      - FTP_PASSWORD=${FTP_PASSWORD}
+
     networks:
       - inceptions
 volumes:
@@ -110,13 +114,13 @@ volumes:
     name: wordpress_v
     driver: local
     driver_opts:
-      device: $PATH/wordpress/data/
+      device: ${FILES_PATH}/wordpress/data/
       o: bind
       type: none
   mariadb_volume:
     name: mariadb_v
     driver: local
     driver_opts:
-      device: $PATH/mariadb/data/
+      device: ${FILES_PATH}/mariadb/data/
       o: bind
       type: none
