@@ -103,14 +103,20 @@ services:
     restart: always
     volumes:
       - ./bonus/static/files:/var/www/html
-
     networks:
       - inceptions
 volumes:
-  mariadb_volume:
-    name: mariadb
+  wordpress_volume:
+    name: wordpress_v
     driver: local
     driver_opts:
-      device: /Users/aoukouho/Desktop/inception_master/srcs/mariadb/storage/
+      device: $PATH/wordpress/data/
+      o: bind
+      type: none
+  mariadb_volume:
+    name: mariadb_v
+    driver: local
+    driver_opts:
+      device: $PATH/mariadb/data/
       o: bind
       type: none
