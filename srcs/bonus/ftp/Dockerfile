@@ -1,6 +1,5 @@
 FROM debian:11.11-slim 
 
-
 COPY ./tools/run.sh /usr/bin/run.sh
 
 RUN apt-get update -y && \

@@ -66,4 +66,4 @@ else
 
 fi
 
-exec php-fpm7.4 --nodaemonize
+php-fpm7.4 --nodaemonize

@@ -116,7 +116,7 @@ services:
       - 21100-21110:21100-21110
     restart: always
     volumes:
-      - ./bonus/static/files:/var/www/html
+      - wordpress_volume:/home/${FTP_USER}
     environment:
       - FTP_USER=${FTP_USER}
       - FTP_PASSWORD=${FTP_PASSWORD}

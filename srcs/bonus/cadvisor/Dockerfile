@@ -1,37 +1,14 @@
 FROM debian:11.11-slim AS build
 
-# Install dependencies
 RUN apt-get update && apt-get install -y \
-    curl git make gcc tar wget ca-certificates && \
+    curl ca-certificates   && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Install Go manually
-ENV GOLANG_VERSION=1.21.0
-ENV GOPATH=/go
-ENV PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
+RUN curl -L https://github.com/google/cadvisor/releases/download/v0.49.2/cadvisor-v0.49.2-linux-amd64 -o /usr/bin/cadvisor && \
+    chmod +x /usr/local/bin/cadvisor
 
-RUN curl -fsSL https://golang.org/dl/go${GOLANG_VERSION}.linux-amd64.tar.gz | tar -C /usr/local -xz
+FROM debian:11.11-slim 
 
-# Install go-bindata
-RUN go install github.com/kevinburke/go-bindata/go-bindata@v3.24.0
+COPY --from=build /usr/bin/cadvisor /usr/bin/cadvisor
 
-# Clone and build cAdvisor
-WORKDIR /go/src/github.com/google/
-RUN git clone https://github.com/google/cadvisor.git
-
-WORKDIR /go/src/github.com/google/cadvisor
-RUN make build
-
-
-FROM debian:11.11-slim AS cadvisor
-
-# Set correct working directory so CMD works
-WORKDIR /go/src/github.com/google/cadvisor/_output
-
-
-COPY --from=build /go/src/github.com/google/cadvisor/_output/cadvisor cadvisor
-
-EXPOSE 8080
-
-CMD ["./cadvisor"]
-
+CMD ["/usr/bin/cadvisor", "-port=8080"]

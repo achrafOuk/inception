@@ -1,6 +1,8 @@
 #!/bin/bash
 
 # Create FTP user and set password
-RUN useradd -m "$FTP_USER" &&  echo "$FTP_USER:$FTP_PASSWRD" | chpasswd
+RUN useradd -m "$FTP_USER"  && echo "$FTP_USER:$FTP_PASSWORD" | chpasswd
 
-exec /usr/sbin/vsftpd /etc/vsftpd.conf
+chown -R $FTP_USER:$FTP_USER /home/$FTP_USER
+
+vsftpd
