@@ -6,7 +6,7 @@ RUN apt-get update -y && \
 
 WORKDIR /etc/nginx
 
-RUN mkdir -p /etc/nginx/ssl && openssl req -x509 -nodes -days 365 -newkey rsa:4096 \
+RUN mkdir -p /etc/nginx/ssl && openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -keyout /etc/nginx/ssl/nginx.key -out /etc/nginx/ssl/nginx.crt -sha256\
   -subj "/C=MA/ST=Beni-mellal/L=Kouribga/O=42/OU=1337/CN=aoukouho.42.fr" 
 

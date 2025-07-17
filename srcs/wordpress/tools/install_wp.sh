@@ -51,16 +51,14 @@ else
 
 	
    #install plugin for caching
-    wp plugin install redis-cache --activate --allow-root|| echo "Failed to install redis-cache"
-    wp config set  WP_REDIS_HOST $WP_REDIS_HOST --allow-root || echo "Failed to set redis-cache host"
-    wp config set  WP_REDIS_PORT $WP_REDIS_PORT --allow-root|| echo "Failed to set port of redis-cache"
+    wp plugin install redis-cache --activate --allow-root|| ( echo "Failed to install redis-cache" ; exit 1)
+    wp config set  WP_REDIS_HOST $WP_REDIS_HOST --allow-root || ( echo "Failed to install redis-cache" ; exit 1) 
+    wp config set  WP_REDIS_PORT $WP_REDIS_PORT --allow-root||( echo "Failed to set port of redis-cache" ; exit 1) 
     # # wp config set WP_REDIS_DATABASE $WP_REDIS_DATABASE --allow-root|| echo "Failed to set database redis-cache"
-    # wp redis enable --allow-root|| echo "Failed to enble redis-cache"
 
     wp user create "$WP_ADMIN_USER1" "$WP_ADMIN_EMAIL1" --role=author --user_pass="$WP_ADMIN_PASSWORD1" --allow-root
     echo "wordpress is installed succesfully"
     # create main user
-    # wp user create "$WP_ADMIN_USER" "$WP_ADMIN_EMAIL" --role=admin --user_pass="$WP_ADMIN_PASSWORD" --allow-root 
     # # Create additional users
 
 

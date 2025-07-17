@@ -9,8 +9,8 @@ services:
       container_name: redis
       build:
         context: ./bonus/redis
-      ports:
-        - 6379:6379
+      expose:
+        - 6379
       volumes:
         - ./bonus/redis/storage:/var/lib/redis
       networks:
@@ -22,9 +22,7 @@ services:
       build:
         context: ./mariadb
       expose:
-        - 9000
-      # ports:
-      #   - 3306:3306
+        - 3306
       restart: always
       env_file:
         ./.env
@@ -32,17 +30,12 @@ services:
         - mariadb_volume:/var/lib/mysql
       networks:
         - inceptions
-      healthcheck:
-        test: ["CMD", "mysqladmin", "ping", "-u", "root", "-p$MYSQL_ROOT_PASSWORD"]
-        interval: 10s
-        timeout: 5s
-        retries: 5
   wordpress:
     container_name: wordpress
     build:
       context: ./wordpress
-    ports:
-      - 9000:9000
+    expose:
+      - 9000
     restart: always
     volumes:
       - wordpress_volume:/var/www/html
@@ -59,7 +52,6 @@ services:
       context: ./nginx
     ports:
       - 443:443
-      # - 80:80
     restart: always
     networks:
       - inceptions
