@@ -3,7 +3,7 @@ COMPOSE_FILE = ./srcs/docker-compose.yml
 
 # Start containers
 up:
-	mkdir -p /home/aoukouho/data/wordpress/ /home/aoukouho/data/mariadb/
+	sudo mkdir -p /home/aoukouho/data/wordpress/ /home/aoukouho/data/mariadb/
 	docker-compose -f $(COMPOSE_FILE) up -d
 
 # Stop and remove containers, networks, volumes defined in Compose
