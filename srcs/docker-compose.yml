@@ -35,7 +35,7 @@ services:
     networks:
       - inceptions
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "$MYSQL_USER", "-p$MYSQL_PASSWORD"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u $MYSQL_USER -p$MYSQL_PASSWORD"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -102,10 +102,10 @@ services:
       - 8080:8080
     restart: always
     volumes:
-      - /:/rootfs:ro 
-      - /var/run:/var/run:rw
-      - /sys:/sys:ro 
-      - /var/lib/docker/:/var/lib/docker:ro
+      - /:/rootfs:ro                # Provides read-only access to the host's root filesystem; used to inspect files inside running containers.
+      - /var/run:/var/run:ro        # Grants access to runtime data (e.g., Docker socket, PID files); needed for monitoring container state.
+      - /sys:/sys:ro                # Exposes system and cgroup information; critical for collecting CPU, memory, and I/O usage stats.
+      - /var/lib/docker/:/var/lib/docker:ro  # Gives access to Docker container metadata, logs, and image layers; helps cAdvisor associate metrics with containers.
     networks:
       - inceptions
   ftp:
