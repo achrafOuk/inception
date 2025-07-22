@@ -23,4 +23,4 @@ echo "✅ Done creating database and user."
 # Keep the container running with the DB
 service mariadb stop
 
-mariadbd
+exec mariadbd
