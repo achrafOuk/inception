@@ -4,12 +4,6 @@ set -e
 
 sed -i 's|^listen = .*|listen = 9000|' /etc/php/7.4/fpm/pool.d/www.conf
 
-
-# until mysqladmin ping -h "mariadb" --silent; do
-#     echo "Waiting for MariaDB to be ready..."
-#     sleep 2
-# done
-
 if [  -f /var/www/html/wp-config.php ]; then
     echo "WordPress is already installed."
 else
@@ -59,7 +53,6 @@ else
     wp user create "$WP_ADMIN_USER1" "$WP_ADMIN_EMAIL1" --role=author --user_pass="$WP_ADMIN_PASSWORD1" --allow-root
     echo "wordpress is installed succesfully"
     # create main user
-    # # Create additional users
 
 
 fi

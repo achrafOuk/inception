@@ -20,7 +20,7 @@ clean_all: down
 	sudo rm -rf /home/aoukouho/data/wordpress/* /home/aoukouho/data/mariadb/*
 
 # Optional: Remove all containers, volumes, and networks (not just from Compose)
-nuke:
+nuke: 
 	-docker stop $$(docker ps -qa) 2>/dev/null
 	-docker rm $$(docker ps -qa) 2>/dev/null
 	-docker rmi -f $$(docker images -qa) 2>/dev/null
