@@ -1,29 +1,29 @@
-# Define Docker Compose file
-COMPOSE_FILE = ./srcs/docker-compose.yml
+# define docker compose file
+compose_file = ./srcs/docker-compose.yml
 
-# Start containers
+# start containers
 up:
 	sudo mkdir -p /home/aoukouho/data/wordpress/ /home/aoukouho/data/mariadb/
-	docker-compose -f $(COMPOSE_FILE) up -d
+	docker-compose -f $(compose_file) up -d
 
-# Stop and remove containers, networks, volumes defined in Compose
+# stop and remove containers, networks, volumes defined in compose
 down:
-	docker-compose -f $(COMPOSE_FILE) down --volumes --remove-orphans
+	docker-compose -f $(compose_file) down 
 
-# Rebuild and restart
-re: down clean_all up
-	docker-compose -f $(COMPOSE_FILE) up -d --build
+# rebuild and restart
+re: clean_all 
+	sudo mkdir -p /home/aoukouho/data/wordpress/ /home/aoukouho/data/mariadb/
+	docker-compose -f $(compose_file) up -d --build
 
-# Full clean: down + system prune + volume data removal
+# full clean: down + system prune + volume data removal
 clean_all: down
-	docker system prune -a --volumes -f
 	sudo rm -rf /home/aoukouho/data/wordpress/* /home/aoukouho/data/mariadb/*
 
-# Optional: Remove all containers, volumes, and networks (not just from Compose)
+# optional: remove all containers, volumes, and networks (not just from compose)
 nuke: 
 	-docker stop $$(docker ps -qa) 2>/dev/null
 	-docker rm $$(docker ps -qa) 2>/dev/null
 	-docker rmi -f $$(docker images -qa) 2>/dev/null
 	-docker volume rm $$(docker volume ls -q) 2>/dev/null
-	-docker network rm $$(docker network ls -q | grep -v "bridge\|host\|none") 2>/dev/null
+	-docker network rm $$(docker network ls -q ) 2>/dev/null
 
